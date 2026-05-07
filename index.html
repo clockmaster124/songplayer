@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>The Pawn's Journey</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+      radial-gradient(circle at top, #1b1b2f, #09090f);
+
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+}
+
+body::before{
+    content:"";
+    position:absolute;
+
+    width:500px;
+    height:500px;
+
+    background:rgba(108,92,231,0.25);
+
+    filter:blur(120px);
+
+    border-radius:50%;
+
+    animation:float 8s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%{ transform:translateY(0px); }
+    50%{ transform:translateY(-30px); }
+    100%{ transform:translateY(0px); }
+}
+
+.player{
+    position:relative;
+
+    width:420px;
+
+    padding:30px;
+
+    border-radius:30px;
+
+    background:
+      linear-gradient(
+        145deg,
+        rgba(255,255,255,0.08),
+        rgba(255,255,255,0.03)
+      );
+
+    border:1px solid rgba(255,255,255,0.12);
+
+    backdrop-filter:blur(18px);
+
+    box-shadow:
+      0 0 25px rgba(108,92,231,0.25),
+      inset 0 0 12px rgba(255,255,255,0.03);
+
+    overflow:hidden;
+
+    transition:0.4s ease;
+
+    text-align:center;
+}
+
+.player:hover{
+    transform:translateY(-5px) scale(1.02);
+
+    box-shadow:
+      0 0 45px rgba(108,92,231,0.4),
+      inset 0 0 18px rgba(255,255,255,0.05);
+}
+
+.player::before{
+    content:"";
+
+    position:absolute;
+    inset:-2px;
+
+    border-radius:32px;
+
+    background:
+      linear-gradient(
+        135deg,
+        #6c5ce7,
+        #a29bfe,
+        #74b9ff,
+        #6c5ce7
+      );
+
+    background-size:300% 300%;
+
+    animation:borderMove 6s linear infinite;
+
+    z-index:-1;
+
+    filter:blur(12px);
+}
+
+@keyframes borderMove{
+    0%{ background-position:0% 50%; }
+    50%{ background-position:100% 50%; }
+    100%{ background-position:0% 50%; }
+}
+
+.title{
+    color:white;
+
+    font-size:28px;
+
+    font-weight:700;
+
+    letter-spacing:2px;
+
+    margin-bottom:10px;
+
+    text-transform:uppercase;
+
+    text-shadow:
+      0 0 10px rgba(162,155,254,0.8),
+      0 0 25px rgba(108,92,231,0.7);
+}
+
+.subtitle{
+    color:rgba(255,255,255,0.65);
+
+    font-size:13px;
+
+    letter-spacing:3px;
+
+    margin-bottom:25px;
+}
+
+audio{
+    width:100%;
+    border-radius:18px;
+    opacity:0.92;
+
+    filter:
+      drop-shadow(0 0 10px rgba(108,92,231,0.35));
+}
+
+.dot{
+    position:absolute;
+
+    width:8px;
+    height:8px;
+
+    background:#a29bfe;
+
+    border-radius:50%;
+
+    box-shadow:0 0 15px #a29bfe;
+}
+
+.dot1{
+    top:18px;
+    right:25px;
+}
+
+.dot2{
+    bottom:18px;
+    left:25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="player">
+
+    <div class="dot dot1"></div>
+    <div class="dot dot2"></div>
+
+    <div class="title">THE PAWN'S JOURNEY</div>
+
+    <div class="subtitle">CLUB THEME MUSIC</div>
+
+    <audio controls>
+        <source src="https://raw.githubusercontent.com/clockmaster124/songplayer/main/Hunter%20x%20Hunter%20Ending%202%20_Hunting%20For%20Your%20Dream_%20-%20Piano%20Cover.mp3" type="audio/mpeg">
+    </audio>
+
+</div>
+
+</body>
+</html>
